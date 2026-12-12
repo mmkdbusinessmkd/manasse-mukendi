@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PROFILE_IMAGE_ALT } from "../../lib/site-profile";
+import { responsiveImage } from "../../lib/responsive-image";
 import styles from "./HomeHero.module.css";
 
 const capabilities = ["Stratégie digitale", "Réseaux sociaux", "Création de contenu", "Sites & solutions digitales"];
@@ -27,7 +28,7 @@ export default function HomeHero({ icon }: { icon: ReactNode }) {
           <circle cx="398" cy="70" r="6" className={styles.globePin}/>
         </svg>
         <picture>
-          <img src="/images/manasse-mukendi-accueil-sans-fond.png" alt={PROFILE_IMAGE_ALT} width={1121} height={1403} loading="eager" fetchPriority="high" decoding="async"/>
+          <img {...responsiveImage("/images/manasse-mukendi-accueil-sans-fond.png", "(max-width: 760px) 92vw, 520px")} src="/images/manasse-mukendi-accueil-sans-fond.png" alt={PROFILE_IMAGE_ALT} width={1121} height={1403} loading="eager" fetchPriority="high" decoding="async"/>
         </picture>
         <figcaption className={styles.location}>RDC &amp; international<span>À distance ou sur le terrain</span></figcaption>
       </figure>
