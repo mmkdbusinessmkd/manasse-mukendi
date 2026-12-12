@@ -8,6 +8,7 @@ import ContactForm from "./components/ContactForm";
 import HomeHero from "./components/HomeHero";
 import { snelStrategy } from "../lib/snel-strategy";
 import { WEBSITE_SERVICE } from "../lib/contact-request";
+import { responsiveImage } from "../lib/responsive-image";
 import { PROFILE_IMAGE, PROFILE_IMAGE_ALT, PROFILE_IMAGE_WIDTH, PROFILE_IMAGE_HEIGHT, profileStructuredData } from "../lib/site-profile";
 import WebsiteMockup from "./components/WebsiteMockup";
 import { services, serviceScope, serviceAnchor } from "../lib/public-services";
@@ -59,6 +60,8 @@ const projects: Project[] = [
   { name: "Fête du travail — SNEL SA", client: "SNEL SA", type: "Communication", sector: "Institutionnel", context: "Prendre la parole à l’occasion du 1er mai tout en valorisant les agents et techniciens de l’entreprise.", intervention: "Conception d’un visuel institutionnel aligné avec les codes de marque et adapté aux réseaux sociaux.", result: "Un visuel institutionnel qui met à l’honneur les équipes et leur contribution à la continuité du service électrique.", image: "/images/projects/snel-fete-travail.jpg" },
   { name: "Contenu immobilier", client: "IMMO KONNECT", type: "Social Media", sector: "Immobilier", context: "Présenter l’offre immobilière aux personnes qui la découvrent sur les réseaux sociaux.", intervention: "Création de contenus promotionnels adaptés aux réseaux sociaux.", result: "Des contenus promotionnels qui mettent en avant l’offre et l’identité d’Immo Konnect.", image: "/images/projects/immo-konnect.jpeg" },
   { name: "Hello Monday — Garder le cap", client: "SAFIA BELLA", type: "Social Media", sector: "Marque personnelle", context: "Une prise de parole du lundi autour de la clarté et de l’attention.", intervention: "Composition d’un visuel pour les réseaux sociaux, associant photographie, message et identité Safia Bella.", result: "Un visuel Hello Monday daté du 28 septembre 2026, conçu autour du message « Protège ton attention et garde le cap ».", image: "/images/projects/safia-bella-hello-monday.webp" },
+  { name: "Campagne de trafic FLMDA", client: "FLMDA RDC", type: "Publicité", sector: "Événementiel", context: "Faire connaître l’événement auprès d’un public plus large grâce à la communication digitale.", intervention: "Stratégie éditoriale, création de contenus, gestion des canaux et suivi de la communication.", measured: true, result: "29 992 personnes touchées lors de la campagne FLMDA. Ce chiffre mesure la portée, pas les ventes ni les inscriptions.", image: "/images/projects/flmda-campaign.jpeg" },
+  { name: "Couverture du FLMDA 2026", client: "FESTIVAL DES LANGUES MATERNELLES", type: "Communication", sector: "Événementiel", context: "Permettre à la communauté de suivre les temps forts du festival, même à distance.", intervention: "Couverture en direct, rédaction et publication de contenus événementiels.", result: "Des publications en direct pour raconter le déroulement du festival et partager ses temps forts.", image: "/images/projects/flmda-live.jpeg" },
   { name: "Votre image parle avant vous", client: "LE COMMUNITY MANAGER", type: "Social Media", sector: "Marque personnelle", context: "Expliquer le rôle de l’image dans la manière dont une marque personnelle est perçue.", intervention: "Conception éditoriale et visuelle de contenus de sensibilisation.", result: "Un contenu de sensibilisation qui relie l’image de marque à la perception du public.", image: "/images/projects/le-community-manager.webp" },
 ];
 
@@ -72,7 +75,6 @@ const certifications = [
 const partnerLogos = [
   ["Esengo Tech", "/images/logos/esengo-tech.png"],
   ["SNEL SA", "/images/logos/snel.png"],
-  ["FLMDA", "/images/logos/flmda.png"],
   ["Clinique Ruth", "/images/logos/clinique-ruth.png"],
   ["Afromadia", "/images/logos/afromadia.png"],
   ["Afrika Connect", "/images/logos/afrika-connect.png"],
@@ -99,7 +101,8 @@ export default function Home() {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [projectFilter, setProjectFilter] = useState<PortfolioFilter>('selection');
   const [requestedService, setRequestedService] = useState("");
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const progressBar = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState("accueil");
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
@@ -179,7 +182,10 @@ export default function Home() {
   useEffect(() => {
     const updateProgress = () => {
       const height = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(height > 0 ? window.scrollY / height : 0);
+      const progress = height > 0 ? window.scrollY / height : 0;
+      // Move the bar directly: re-rendering the whole page on every scroll event is costly on phones.
+      if (progressBar.current) progressBar.current.style.transform = `scaleX(${progress})`;
+      setScrolled(progress > .015);
     };
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
@@ -233,8 +239,8 @@ export default function Home() {
   return <main className="public-site">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileStructuredData).replace(/</g, '\\u003c') }}/>
     <a className="skip-link" href="#accueil">Aller au contenu</a>
-    <div className="scroll-progress" aria-hidden="true" style={{ transform: `scaleX(${scrollProgress})` }}></div>
-    <header className={`nav ${scrollProgress > .015 ? "scrolled" : ""}`}><a className="brand brand-logo" href="#accueil" aria-label="Accueil — Manassé Mukendi"><BrandGlyph/><span>Manassé<br/>Mukendi</span></a><nav id="main-navigation" aria-label="Navigation principale" className={menu ? "open" : ""}>{navigation.map(({ label, target }) => <a aria-current={activeSection === target ? "location" : undefined} className={activeSection === target ? "active" : ""} onClick={() => setMenu(false)} href={`#${target}`} key={target}>{label}</a>)}</nav><a className="nav-cta" href="#contact" onClick={() => setMenu(false)} aria-label="Présenter mon projet dans le formulaire"><span className="nav-cta-desktop">Échangeons</span><span className="nav-cta-mobile">Mon projet</span> <BrandGlyph className="compact"/></a><button className="menu" aria-controls="main-navigation" aria-expanded={menu} aria-label={menu ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMenu(!menu)}>{menu ? "×" : "☰"}</button></header>
+    <div ref={progressBar} className="scroll-progress" aria-hidden="true" style={{ transform: "scaleX(0)" }}></div>
+    <header className={`nav ${scrolled ? "scrolled" : ""}`}><a className="brand brand-logo" href="#accueil" aria-label="Accueil — Manassé Mukendi"><BrandGlyph/><span>Manassé<br/>Mukendi</span></a><nav id="main-navigation" aria-label="Navigation principale" className={menu ? "open" : ""}>{navigation.map(({ label, target }) => <a aria-current={activeSection === target ? "location" : undefined} className={activeSection === target ? "active" : ""} onClick={() => setMenu(false)} href={`#${target}`} key={target}>{label}</a>)}</nav><a className="nav-cta" href="#contact" onClick={() => setMenu(false)} aria-label="Présenter mon projet dans le formulaire"><span className="nav-cta-desktop">Échangeons</span><span className="nav-cta-mobile">Mon projet</span> <BrandGlyph className="compact"/></a><button className="menu" aria-controls="main-navigation" aria-expanded={menu} aria-label={menu ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMenu(!menu)}>{menu ? "×" : "☰"}</button></header>
 
     <HomeHero icon={<BrandGlyph/>}/>
 
@@ -250,7 +256,7 @@ export default function Home() {
     </section>
 
     <section className="about about-short" id="a-propos" aria-label="À propos de Manassé Mukendi">
-      <div className="portrait"><div className="portrait-photo"><img id="portrait-manasse-mukendi" src={PROFILE_IMAGE} alt={PROFILE_IMAGE_ALT} width={PROFILE_IMAGE_WIDTH} height={PROFILE_IMAGE_HEIGHT} loading="lazy" decoding="async"/></div><div className="portrait-note">MANASSÉ<br/>MUKENDI <BrandGlyph className="outline"/></div></div>
+      <div className="portrait"><div className="portrait-photo"><img {...responsiveImage(PROFILE_IMAGE, "(max-width: 900px) 92vw, 560px")} id="portrait-manasse-mukendi" src={PROFILE_IMAGE} alt={PROFILE_IMAGE_ALT} width={PROFILE_IMAGE_WIDTH} height={PROFILE_IMAGE_HEIGHT} loading="lazy" decoding="async"/></div><div className="portrait-note">MANASSÉ<br/>MUKENDI <BrandGlyph className="outline"/></div></div>
       <div className="about-copy">
         <p className="eyebrow">02 / À PROPOS</p><h2>Votre ambition.<br/>Une direction <em>claire.</em></h2>
         <div className="bio editorial-bio">
@@ -268,7 +274,7 @@ export default function Home() {
           <details name="about-info">
             <summary>Références et collaboration <span className="disclosure-sign" aria-hidden="true">+</span></summary>
             <div className="about-menu-content">
-              <p>Zoom Tech, Evantura, Esengo Tech : des projets de communication, de contenu et de création web à découvrir dans <a href="#realisations">mes réalisations</a>.</p>
+              <p>Zoom Tech, Evantura, FLMDA, Esengo Tech : des projets de communication, de contenu et de création web à découvrir dans <a href="#realisations">mes réalisations</a>.</p>
               <p>Une mission ciblée ou un accompagnement mensuel, à distance ou sur le terrain, selon vos besoins.</p>
             </div>
           </details>
@@ -309,7 +315,7 @@ export default function Home() {
       <div className="project-grid consistent-projects" id="project-list">
         {projects.map((p,i) => <article className="project case-study" key={p.name} hidden={!isProjectVisible(p, i, projectFilter, showAllProjects)}>
           <div className={`project-art${p.cover ? " project-document" : ""}${p.website ? " project-website" : ""}`}>
-            {p.mobileImage ? <WebsiteMockup desktop={p.image} mobile={p.mobileImage} name={p.client}/> : <img src={p.image} alt={`${p.cover ? "Couverture — " : ""}${p.name} — ${p.client}`} loading="lazy" decoding="async"/>}
+            {p.mobileImage ? <WebsiteMockup desktop={p.image} mobile={p.mobileImage} name={p.client}/> : <img {...responsiveImage(p.image, "(max-width: 760px) 92vw, 620px")} src={p.image} alt={`${p.cover ? "Couverture — " : ""}${p.name} — ${p.client}`} loading="lazy" decoding="async"/>}
             {!p.cover && <><div className="project-topline"><span>{p.type}</span><BrandGlyph className="card-glyph light"/></div><b>{String(i+1).padStart(2,"0")}</b></>}
           </div>
           <div className="project-info">
@@ -330,13 +336,13 @@ export default function Home() {
     </section>
 
 
-    <section className="trust-compact partners-return" aria-labelledby="trust-title"><div className="trust-copy"><p className="eyebrow">CONFIANCE &amp; EXPERTISE</p><h2 id="trust-title">Des collaborations <em>réelles.</em></h2><div className="certification-chips">{certifications.map((certificate) => <span key={certificate}>{certificate}</span>)}</div></div><div className="partner-marquee partner-marquee-green" aria-label="Marques et organisations accompagnées"><div className="partner-track"><div className="partner-row">{partnerLogos.map(([name, logo]) => <div className="partner-card" key={name}><img src={logo} alt={name} loading="lazy" decoding="async"/></div>)}</div><div className="partner-row" aria-hidden="true">{partnerLogos.map(([name, logo]) => <div className="partner-card" key={`duplicate-${name}`}><img src={logo} alt="" loading="lazy" decoding="async"/></div>)}</div></div></div></section>
+    <section className="trust-compact partners-return" aria-labelledby="trust-title"><div className="trust-copy"><p className="eyebrow">CONFIANCE &amp; EXPERTISE</p><h2 id="trust-title">Des collaborations <em>réelles.</em></h2><div className="certification-chips">{certifications.map((certificate) => <span key={certificate}>{certificate}</span>)}</div></div><div className="partner-marquee partner-marquee-green" aria-label="Marques et organisations accompagnées"><div className="partner-track"><div className="partner-row">{partnerLogos.map(([name, logo]) => <div className="partner-card" key={name}><img {...responsiveImage(logo, "200px")} src={logo} alt={name} loading="lazy" decoding="async"/></div>)}</div><div className="partner-row" aria-hidden="true">{partnerLogos.map(([name, logo]) => <div className="partner-card" key={`duplicate-${name}`}><img {...responsiveImage(logo, "200px")} src={logo} alt="" loading="lazy" decoding="async"/></div>)}</div></div></div></section>
 
     <section className="testimonial-section" id="temoignages" aria-labelledby="testimonial-title">
       <div className="testimonial-heading"><p className="eyebrow">TÉMOIGNAGE</p><h2 id="testimonial-title">La confiance,<br/><em>dans leurs mots.</em></h2></div>
       <figure className="testimonial-card">
         <figcaption className="testimonial-author">
-          <img src="/images/peter-ngoyi-portrait.jpg" alt="Peter Ngoyi N." width="2036" height="2048" loading="lazy" decoding="async"/>
+          <img {...responsiveImage("/images/peter-ngoyi-portrait.jpg", "120px")} src="/images/peter-ngoyi-portrait.jpg" alt="Peter Ngoyi N." width="2036" height="2048" loading="lazy" decoding="async"/>
           <div><h3>Peter Ngoyi N.</h3><p>Stratège en communication &amp; écrivain</p><p className="testimonial-specialties">Marques d’entreprise · Personal branding · RSE</p></div>
         </figcaption>
         <div className="testimonial-content">
@@ -380,7 +386,7 @@ export default function Home() {
       <article className="project-modal-card" onMouseDown={(event) => event.stopPropagation()}>
         <div className="project-modal-toolbar"><button ref={modalCloseRef} className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label="Fermer le projet">×</button></div>
         <div className={`project-modal-visual${selectedProject.cover ? " project-document" : ""}${selectedProject.website ? " project-website" : ""}`}>
-          {selectedProject.mobileImage ? <WebsiteMockup desktop={selectedProject.image} mobile={selectedProject.mobileImage} name={selectedProject.client}/> : <img src={selectedProject.image} alt={`${selectedProject.cover ? "Couverture — " : ""}${selectedProject.name} — ${selectedProject.client}`}/>}
+          {selectedProject.mobileImage ? <WebsiteMockup desktop={selectedProject.image} mobile={selectedProject.mobileImage} name={selectedProject.client}/> : <img {...responsiveImage(selectedProject.image, "(max-width: 900px) 94vw, 900px")} src={selectedProject.image} alt={`${selectedProject.cover ? "Couverture — " : ""}${selectedProject.name} — ${selectedProject.client}`}/>}
           {selectedProject.mobileImage && <div className="project-capture-links"><a href={selectedProject.image} target="_blank" rel="noopener noreferrer">Agrandir : ordinateur</a><a href={selectedProject.mobileImage} target="_blank" rel="noopener noreferrer">Agrandir : mobile</a></div>}
         </div>
         <div className="project-modal-copy">

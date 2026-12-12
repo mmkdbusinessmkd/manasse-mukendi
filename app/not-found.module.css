@@ -1,0 +1,9 @@
+.page{min-height:100svh;display:grid;place-content:center;justify-items:start;gap:18px;padding:40px 24px;background:#f6f3e7;color:#112b22}
+.code{margin:0;font-size:14px;font-weight:700;color:#b5500f}
+.page h1{margin:0;max-width:14ch;font-size:clamp(38px,7vw,72px);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.text{margin:0;max-width:46ch;font-size:17px;line-height:1.6}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid #112b22;border-radius:999px;color:#112b22;font-weight:700;text-decoration:none}
+.links a:first-child{background:#112b22;color:#fff}
+.links a:hover{text-decoration:underline}
+.links a:focus-visible{outline:3px solid #b5500f;outline-offset:3px}

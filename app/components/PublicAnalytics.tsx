@@ -10,12 +10,14 @@ export default function PublicAnalytics() {
     <Script id="google-tag-manager-init" strategy="afterInteractive">
       {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+gtag('js', new Date());
+// Standard GTM start event: without it, "All Pages" triggers never fire.
+dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });`}
     </Script>
     <Script
       id="google-tag-manager"
       src="https://www.googletagmanager.com/gtm.js?id=GTM-KL8555B4"
-      strategy="afterInteractive"
+      strategy="lazyOnload"
     />
     <Analytics beforeSend={event => {
       const path = new URL(event.url).pathname;
