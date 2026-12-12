@@ -10,5 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/confidentialite`,
+      lastModified: '2026-12-12',
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
   ];
 }
