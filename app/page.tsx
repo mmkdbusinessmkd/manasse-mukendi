@@ -59,8 +59,6 @@ const projects: Project[] = [
   { name: "Fête du travail — SNEL SA", client: "SNEL SA", type: "Communication", sector: "Institutionnel", context: "Prendre la parole à l’occasion du 1er mai tout en valorisant les agents et techniciens de l’entreprise.", intervention: "Conception d’un visuel institutionnel aligné avec les codes de marque et adapté aux réseaux sociaux.", result: "Un visuel institutionnel qui met à l’honneur les équipes et leur contribution à la continuité du service électrique.", image: "/images/projects/snel-fete-travail.jpg" },
   { name: "Contenu immobilier", client: "IMMO KONNECT", type: "Social Media", sector: "Immobilier", context: "Présenter l’offre immobilière aux personnes qui la découvrent sur les réseaux sociaux.", intervention: "Création de contenus promotionnels adaptés aux réseaux sociaux.", result: "Des contenus promotionnels qui mettent en avant l’offre et l’identité d’Immo Konnect.", image: "/images/projects/immo-konnect.jpeg" },
   { name: "Hello Monday — Garder le cap", client: "SAFIA BELLA", type: "Social Media", sector: "Marque personnelle", context: "Une prise de parole du lundi autour de la clarté et de l’attention.", intervention: "Composition d’un visuel pour les réseaux sociaux, associant photographie, message et identité Safia Bella.", result: "Un visuel Hello Monday daté du 28 septembre 2026, conçu autour du message « Protège ton attention et garde le cap ».", image: "/images/projects/safia-bella-hello-monday.webp" },
-  { name: "Campagne de trafic FLMDA", client: "FLMDA RDC", type: "Publicité", sector: "Événementiel", context: "Faire connaître l’événement auprès d’un public plus large grâce à la communication digitale.", intervention: "Stratégie éditoriale, création de contenus, gestion des canaux et suivi de la communication.", measured: true, result: "29 992 personnes touchées lors de la campagne FLMDA. Ce chiffre mesure la portée, pas les ventes ni les inscriptions.", image: "/images/projects/flmda-campaign.jpeg" },
-  { name: "Couverture du FLMDA 2026", client: "FESTIVAL DES LANGUES MATERNELLES", type: "Communication", sector: "Événementiel", context: "Permettre à la communauté de suivre les temps forts du festival, même à distance.", intervention: "Couverture en direct, rédaction et publication de contenus événementiels.", result: "Des publications en direct pour raconter le déroulement du festival et partager ses temps forts.", image: "/images/projects/flmda-live.jpeg" },
   { name: "Votre image parle avant vous", client: "LE COMMUNITY MANAGER", type: "Social Media", sector: "Marque personnelle", context: "Expliquer le rôle de l’image dans la manière dont une marque personnelle est perçue.", intervention: "Conception éditoriale et visuelle de contenus de sensibilisation.", result: "Un contenu de sensibilisation qui relie l’image de marque à la perception du public.", image: "/images/projects/le-community-manager.webp" },
 ];
 
@@ -74,6 +72,7 @@ const certifications = [
 const partnerLogos = [
   ["Esengo Tech", "/images/logos/esengo-tech.png"],
   ["SNEL SA", "/images/logos/snel.png"],
+  ["FLMDA", "/images/logos/flmda.png"],
   ["Clinique Ruth", "/images/logos/clinique-ruth.png"],
   ["Afromadia", "/images/logos/afromadia.png"],
   ["Afrika Connect", "/images/logos/afrika-connect.png"],
@@ -269,7 +268,7 @@ export default function Home() {
           <details name="about-info">
             <summary>Références et collaboration <span className="disclosure-sign" aria-hidden="true">+</span></summary>
             <div className="about-menu-content">
-              <p>Zoom Tech, Evantura, FLMDA, Esengo Tech : des projets de communication, de contenu et de création web à découvrir dans <a href="#realisations">mes réalisations</a>.</p>
+              <p>Zoom Tech, Evantura, Esengo Tech : des projets de communication, de contenu et de création web à découvrir dans <a href="#realisations">mes réalisations</a>.</p>
               <p>Une mission ciblée ou un accompagnement mensuel, à distance ou sur le terrain, selon vos besoins.</p>
             </div>
           </details>
