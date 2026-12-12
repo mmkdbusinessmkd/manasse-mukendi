@@ -56,7 +56,7 @@ export default function PrivacyPage() {
         <ul>
           <li><strong>Vercel</strong> héberge le site ;</li>
           <li><strong>Supabase</strong> conserve les demandes dans une base de données à accès privé ;</li>
-          <li><strong>Resend ou FormSubmit</strong> me transmet votre demande par e-mail ;</li>
+          <li><strong>Resend</strong> me transmet votre demande par e-mail ;</li>
           <li><strong>Google</strong> fournit ma messagerie et Google Tag Manager.</li>
         </ul>
         <p>Si nous échangeons sur WhatsApp, Meta traite aussi ces échanges selon ses propres règles. Ces prestataires peuvent traiter des données en dehors de votre pays.</p>
