@@ -6,6 +6,7 @@
 .progress li[data-complete="true"]{border-color:#527e61;color:#365944}
 .intro{margin:0 0 22px;color:#365443;font-size:14px;line-height:1.8}
 .container [aria-invalid="true"]{border-color:#a34226!important;outline:1px solid #a34226;outline-offset:1px}
+.privacy { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .container .hidden { display: none !important; }
 .container small { font-size: 12px; line-height: 1.5; color: #466252; margin-top: 8px; display: block; }
 .summary { padding: clamp(22px, 3vw, 38px); border: 1px solid #b7cdbf; border-radius: 20px; background: #f6faf7; color: #123e29; }
