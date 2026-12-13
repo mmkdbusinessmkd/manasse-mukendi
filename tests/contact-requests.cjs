@@ -55,7 +55,19 @@ async function main() {
     await assert.rejects(() => db.query("update contact_requests set email='changed@example.com' where id=$1", [id]), e => e.code === '42501');
     await assert.rejects(() => db.query('delete from contact_requests'), e => e.code === '42501');
     await assert.rejects(() => db.query('select * from private.contact_request_limits'), e => e.code === '42501');
-    console.log('PASS: validation, international WhatsApp links, inbox migration, owner-only reads/updates, immutable visitor content, stale edits, duplicate prevention and durable throttling.');
+    // Deletion rule: owner only, and never over a request that changed meanwhile.
+    await db.exec('reset role');
+    await db.exec(fs.readFileSync('supabase/migrations/202612120001_contact_request_delete.sql', 'utf8'));
+    await role('anon');
+    await assert.rejects(() => db.query('delete from contact_requests'), e => e.code === '42501');
+    await role('authenticated', other);
+    assert.equal((await db.query('delete from contact_requests returning id')).rows.length, 0, 'Another account deletes nothing');
+    await role('authenticated', admin);
+    assert.equal((await db.query('delete from contact_requests where id=$1 and updated_at=$2 returning id', [id, version])).rows.length, 0, 'Stale version deletes nothing');
+    const current = (await db.query('select updated_at::text as v from contact_requests where id=$1', [id])).rows[0].v;
+    assert.equal((await db.query('delete from contact_requests where id=$1 and updated_at=$2::timestamptz returning id', [id, current])).rows.length, 1);
+    assert.equal((await db.query('select id from contact_requests')).rows.length, 2, 'Only the chosen request is deleted');
+    console.log('PASS: validation, international WhatsApp links, inbox migration, owner-only reads/updates/deletions, immutable visitor content, stale edits, duplicate prevention and durable throttling.');
   } finally { await db.close(); }
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });
