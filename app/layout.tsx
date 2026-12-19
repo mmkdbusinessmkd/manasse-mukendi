@@ -40,9 +40,15 @@ export const metadata: Metadata = {
   verification: {
     google: "4d_ZXQs7PN55JeZ_tB2xVSSPkjddHri67WOEBsxviEo",
   },
+  // Google shows this square portrait next to the site in search results (multiples of 48 px).
+  // The private area keeps the MM logo through its own layout.
   icons: {
-    icon: "/images/brand/favicon-mm.png",
-    apple: "/images/brand/favicon-mm.png",
+    icon: [
+      { url: "/images/brand/favicon-portrait-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/images/brand/favicon-portrait-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/images/brand/favicon-portrait-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: "/images/brand/favicon-portrait-192.png", sizes: "192x192", type: "image/png" },
   },
 };
 
