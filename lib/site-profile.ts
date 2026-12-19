@@ -8,9 +8,9 @@ export const PROFILE_IMAGE_WIDTH = 3443;
 export const PROFILE_IMAGE_HEIGHT = 3541;
 export const PROFILE_TITLE = 'Consultant en marketing et communication digitale';
 export const SITE_TITLE = 'Manassé Mukendi / Marketing et Communication Digitale';
-export const SITE_DESCRIPTION = 'Manassé Mukendi, consultant en marketing et communication digitale : gestion des réseaux sociaux, stratégie, contenus et sites web. En RDC et à l’international.';
+export const SITE_DESCRIPTION = 'Manassé Mukendi, consultant en marketing et communication digitale à Kinshasa : gestion des réseaux sociaux, stratégie, contenus et sites web. En RDC et à l’international.';
 // Update only when the public content changes, not on unrelated dashboard deployments.
-export const PUBLIC_CONTENT_UPDATED_AT = '2026-11-09';
+export const PUBLIC_CONTENT_UPDATED_AT = '2026-12-19';
 
 // The owner, the page and its representative image share explicit identities.
 export const profileStructuredData = {
@@ -21,6 +21,8 @@ export const profileStructuredData = {
       name: 'Manassé Mukendi', alternateName: 'Manasse Mukendi', jobTitle: PROFILE_TITLE, url: `${SITE_URL}/`,
       description: SITE_DESCRIPTION,
       image: PROFILE_IMAGE_URL,
+      address: { '@type': 'PostalAddress', addressLocality: 'Kinshasa', addressCountry: 'CD' },
+      workLocation: { '@type': 'Place', name: 'Kinshasa, République démocratique du Congo' },
       mainEntityOfPage: { '@id': `${SITE_URL}/#webpage` },
       knowsAbout: ['Marketing digital', 'Stratégie de communication', 'Gestion des réseaux sociaux', 'Création de contenus', 'Publicité digitale', 'Création de sites web assistée par IA'],
       hasOfferCatalog: { '@id': `${SITE_URL}/#catalogue-services` },
