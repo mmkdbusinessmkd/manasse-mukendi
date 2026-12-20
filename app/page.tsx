@@ -284,7 +284,7 @@ export default function Home() {
       <div className="about-copy">
         <p className="eyebrow">02 / À PROPOS</p><h2>Votre ambition.<br/>Une direction <em>claire.</em></h2>
         <div className="bio editorial-bio">
-          <p className="about-lead">Je suis Manassé Mukendi, community manager et consultant en marketing et communication digitale à Kinshasa.</p>
+          <p className="about-lead">Je suis Manassé Mukendi, consultant en marketing et communication digitale à Kinshasa.</p>
           <p className="about-intro">Tout est parti d’une curiosité : comprendre comment une entreprise se fait connaître, influence les décisions et développe son activité grâce au numérique. J’ai vite compris que communiquer, c’est bien plus que publier sur les réseaux sociaux.</p>
           <p className="about-intro">Depuis 2024, j’accompagne des entreprises, des institutions et des marques personnelles en RDC et à l’international. Je les aide à clarifier leur message, à créer leurs contenus et à développer leur présence sur les réseaux sociaux.</p>
         </div>
@@ -292,16 +292,16 @@ export default function Home() {
           <details name="about-info">
             <summary>Parcours et approche <span className="disclosure-sign" aria-hidden="true">+</span></summary>
             <div className="about-menu-content">
-              <p>Ma conviction : beaucoup d’entreprises en RDC communiquent pour être présentes, pas pour atteindre un objectif précis. Sans stratégie, sans régularité et sans compréhension de leur audience, la communication freine leur croissance au lieu de la porter.</p>
+              <p>Une présence sur les réseaux sociaux ne suffit pas : votre communication doit servir un objectif précis. Sans stratégie, sans régularité et sans compréhension de votre audience, vos efforts risquent de manquer d’impact.</p>
               <p>C’est pourquoi je commence par comprendre votre activité, vos clients et vos objectifs. À partir de là, je définis votre <a href="#service-02" onClick={() => revealService("02")}>stratégie de communication</a>, je planifie vos contenus et je <a href="#service-01" onClick={() => revealService("01")}>pilote vos réseaux sociaux</a>.</p>
               <p>Mes projets couvrent aussi les campagnes digitales, les identités de marque et la conception de <a href="#service-06" onClick={() => revealService("06")}>solutions web</a> avec l’appui de l’IA.</p>
             </div>
           </details>
           <details name="about-info">
-            <summary>Références et collaboration <span className="disclosure-sign" aria-hidden="true">+</span></summary>
+            <summary>Références et collaborations <span className="disclosure-sign" aria-hidden="true">+</span></summary>
             <div className="about-menu-content">
               <p>Aujourd’hui, je contribue à la stratégie de communication digitale de Quantum Vertex et de son écosystème de solutions numériques : un projet où se rejoignent marketing, technologie et stratégie.</p>
-              <p>Zoom Tech, Evantura, FLMDA, Esengo Tech : d’autres projets de communication, de contenu et de création web à découvrir dans <a href="#realisations">mes réalisations</a>.</p>
+              <p>J’ai également accompagné Zoom Tech, Evantura, FLMDA et Esengo Tech. Retrouvez une sélection de mon travail dans <a href="#realisations">mes réalisations</a>.</p>
               <p>Une mission ciblée ou un accompagnement mensuel, à distance ou sur le terrain, selon vos besoins.</p>
             </div>
           </details>

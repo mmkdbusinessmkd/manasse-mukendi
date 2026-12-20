@@ -8,7 +8,7 @@ const capabilities = ["Stratégie digitale", "Réseaux sociaux", "Création de c
 export default function HomeHero({ icon }: { icon: ReactNode }) {
   return <section className={"home-hero " + styles.hero} id="accueil" aria-labelledby="home-title">
     <div className={"signature-copy " + styles.heading}>
-      <p className={styles.kicker}>{icon} Community manager et consultant en marketing digital à Kinshasa</p>
+      <p className={styles.kicker}>{icon} Community manager · Consultant en marketing et communication digitale à Kinshasa</p>
       <h1 id="home-title" className={styles.title}>Je suis <em>Manassé Mukendi.</em></h1>
       <p className={styles.promise}>La communication qui déplace les marques.</p>
     </div>

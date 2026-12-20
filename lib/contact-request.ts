@@ -13,7 +13,7 @@ export function normalizePhone(value: string) {
 export const requestSchema = z.object({
   name: z.string().trim().min(2).max(160),
   email: z.string().trim().max(254).email().transform(v => v.toLowerCase()),
-  phone: z.string().max(40).transform(normalizePhone).refine(Boolean, 'Indiquez votre numéro avec son indicatif pays, par exemple +243…'),
+  phone: z.string().max(40).transform(normalizePhone).refine(Boolean, 'Indiquez votre numéro au format international, par exemple +243…'),
   service: z.string().refine(v => requestServices.includes(v) || (SHOW_PILOT_PROGRAM && v === PILOT_PROGRAM_OPTION)),
   message: short(5000),
   entreprise: short(160), secteur: short(160), site_ou_reseaux: short(1000),
