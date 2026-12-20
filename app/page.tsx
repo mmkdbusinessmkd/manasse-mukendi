@@ -310,6 +310,7 @@ export default function Home() {
             <div className="about-menu-content">
               <p>Je continue à me former pour faire évoluer ma pratique et adapter mes recommandations aux nouveaux usages du digital.</p>
               <ul className="about-training" role="list">
+                <li><strong>Urban Academia</strong><span>Marketing digital et management de projet (2026)</span></li>
                 <li><strong>HubSpot Academy</strong><span>Social Media Marketing</span></li>
                 <li><strong>Digital School RDC</strong><span>Community Management et gestion de projet digital</span></li>
                 <li><strong>Digital Ad Expert</strong><span>Publicité digitale</span></li>
@@ -318,7 +319,7 @@ export default function Home() {
             </div>
           </details>
         </div>
-        <a className="about-cv-link" href="/documents/CV-Manasse-Mukendi.pdf?v=20261220-design" download="CV-Manasse-Mukendi.pdf" aria-label="Télécharger mon CV (PDF)">
+        <a className="about-cv-link" href="/documents/CV-Manasse-Mukendi.pdf?v=20261220-quantum" download="CV-Manasse-Mukendi.pdf" aria-label="Télécharger mon CV (PDF)">
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>
           </svg>
