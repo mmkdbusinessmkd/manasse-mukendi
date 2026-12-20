@@ -318,7 +318,7 @@ export default function Home() {
             </div>
           </details>
         </div>
-        <a className="about-cv-link" href="/documents/CV-Manasse-Mukendi.pdf" download aria-label="Télécharger mon CV (PDF)">
+        <a className="about-cv-link" href="/documents/CV-Manasse-Mukendi.pdf?v=20261220" download="CV-Manasse-Mukendi.pdf" aria-label="Télécharger mon CV (PDF)">
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>
           </svg>

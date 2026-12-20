@@ -1,0 +1,2 @@
+# Preserve PDF bytes when publishing from Windows.
+*.pdf binary
