@@ -2,7 +2,7 @@ import { WEBSITE_SERVICE } from './contact-request';
 
 // The visible services and the search-engine catalogue use the same content.
 export const services = [
-  ["01", "Social Media Management", "Confiez vos réseaux sociaux à un interlocuteur qui relie chaque publication à vos objectifs. Je planifie les contenus, pilote leur diffusion et suis les performances pour ajuster votre communication."],
+  ["01", "Social Media Management", "Confiez vos réseaux sociaux à un community manager qui relie chaque publication à vos objectifs. Je planifie les contenus, pilote leur diffusion et suis les performances pour ajuster votre communication."],
   ["02", "Stratégie digitale", "Sachez quoi dire, à qui et sur quels canaux. Je définis une direction et des priorités pour concentrer vos efforts sur les actions utiles à votre entreprise."],
   ["03", "Communication de marque", "Aidez vos clients à comprendre ce que vous faites et ce qui vous distingue. Je travaille vos messages, votre ton et la cohérence de vos prises de parole."],
   ["04", "Création de contenu", "Donnez à votre audience une raison de s’intéresser à votre offre. Je transforme votre savoir-faire, vos services et vos actualités en textes et visuels adaptés à vos canaux."],
