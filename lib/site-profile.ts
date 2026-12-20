@@ -3,12 +3,14 @@ import { services, serviceAnchor } from './public-services';
 export const SITE_URL = 'https://www.manasse-mukendi.com';
 export const PROFILE_IMAGE = '/images/manasse-mukendi-portrait-2026-11.jpg';
 export const PROFILE_IMAGE_URL = `${SITE_URL}${PROFILE_IMAGE}`;
-export const PROFILE_IMAGE_ALT = 'Manassé Mukendi, consultant en marketing et communication digitale';
+export const PROFILE_IMAGE_ALT = 'Manassé Mukendi, community manager et consultant en marketing digital à Kinshasa';
 export const PROFILE_IMAGE_WIDTH = 3443;
 export const PROFILE_IMAGE_HEIGHT = 3541;
-export const PROFILE_TITLE = 'Consultant en marketing et communication digitale';
-export const SITE_TITLE = 'Manassé Mukendi / Marketing et Communication Digitale';
-export const SITE_DESCRIPTION = 'Manassé Mukendi, consultant en marketing et communication digitale à Kinshasa : gestion des réseaux sociaux, stratégie, contenus et sites web. En RDC et à l’international.';
+// The searches people type ("community manager Kinshasa", "marketing digital", "communication digitale")
+// appear in the title, the description and the job title that search engines read first.
+export const PROFILE_TITLE = 'Community manager et consultant en marketing digital';
+export const SITE_TITLE = 'Manassé Mukendi – Community manager et marketing digital à Kinshasa';
+export const SITE_DESCRIPTION = 'Community manager et consultant en marketing et communication digitale à Kinshasa : gestion des réseaux sociaux, stratégie, contenus et sites web pour les entreprises, en RDC et à l’international.';
 // Update only when the public content changes, not on unrelated dashboard deployments.
 export const PUBLIC_CONTENT_UPDATED_AT = '2026-12-19';
 
@@ -24,7 +26,12 @@ export const profileStructuredData = {
       address: { '@type': 'PostalAddress', addressLocality: 'Kinshasa', addressCountry: 'CD' },
       workLocation: { '@type': 'Place', name: 'Kinshasa, République démocratique du Congo' },
       mainEntityOfPage: { '@id': `${SITE_URL}/#webpage` },
-      knowsAbout: ['Marketing digital', 'Stratégie de communication', 'Gestion des réseaux sociaux', 'Création de contenus', 'Publicité digitale', 'Création de sites web assistée par IA'],
+      hasOccupation: {
+        '@type': 'Occupation', name: 'Community manager',
+        occupationLocation: { '@type': 'City', name: 'Kinshasa' },
+        skills: 'Community management, marketing digital, communication digitale, gestion des réseaux sociaux, création de contenus',
+      },
+      knowsAbout: ['Community management', 'Marketing digital', 'Communication digitale', 'Stratégie de communication', 'Gestion des réseaux sociaux', 'Création de contenus', 'Publicité digitale', 'Création de sites web assistée par IA'],
       hasOfferCatalog: { '@id': `${SITE_URL}/#catalogue-services` },
       contactPoint: { '@type': 'ContactPoint', contactType: 'Demandes de projet', url: `${SITE_URL}/#contact`, availableLanguage: ['fr'] },
       sameAs: [
