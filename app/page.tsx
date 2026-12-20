@@ -156,19 +156,43 @@ export default function Home() {
   }, []);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const items = Array.from(document.querySelectorAll<HTMLElement>(".signature-copy > h1, .signature-copy > p, .signature-copy > div, .hero-portrait, .section-head, .about-copy, .why-head, .work-head, .trust-copy, .testimonial-heading, .service-disclosure, .consistent-projects .project, .why-grid article, .testimonial-card"));
+    const items = Array.from(document.querySelectorAll<HTMLElement>(".signature-copy > h1, .signature-copy > p, .signature-copy > div, .hero-portrait, .section-head, .about-short .portrait, .about-copy, .why-head, .work-head, .trust-copy, .certification-chips, .testimonial-heading, .service-disclosure, .consistent-projects .project, .why-grid article, .testimonial-card, .contact-request-column"));
+    // Each block plays its entrance once. Blocks that enter together follow one another,
+    // so a list appears in a short cascade instead of all at once.
+    const pending = new Set<HTMLElement>();
+    const reveal = (batch: HTMLElement[]) => {
+      batch
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+        .forEach((item, order) => {
+          item.style.setProperty("--entry-delay", `${Math.min(order, 4) * 90}ms`);
+          item.classList.add("motion-in");
+          pending.delete(item);
+          observer.unobserve(item);
+        });
+    };
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("motion-in", entry.isIntersecting);
-      });
-    }, { threshold: 0.08 });
-    items.forEach((item, index) => {
-      item.style.setProperty("--entry-delay", `${index % 2 * 70}ms`);
+      reveal(entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target as HTMLElement));
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    // A fast swipe or a jump to a section can carry a block past the screen between two checks:
+    // anything already reached is shown on the next scroll, so nothing stays hidden.
+    let frame = 0;
+    const catchUp = () => {
+      frame = 0;
+      reveal([...pending].filter((item) => item.offsetParent !== null && item.getBoundingClientRect().top < window.innerHeight * 0.94));
+    };
+    const onScroll = () => { if (!frame && pending.size) frame = requestAnimationFrame(catchUp); };
+    items.forEach((item) => {
       item.classList.add("motion-ready");
-      observer.observe(item);
+      if (!item.classList.contains("motion-in")) { pending.add(item); observer.observe(item); }
     });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [showAllProjects, projectFilter]);
   useEffect(() => {
@@ -260,7 +284,7 @@ export default function Home() {
       <div className="about-copy">
         <p className="eyebrow">02 / À PROPOS</p><h2>Votre ambition.<br/>Une direction <em>claire.</em></h2>
         <div className="bio editorial-bio">
-          <p className="about-lead">Je suis Manassé Mukendi, consultant en marketing et communication digitale à Kinshasa.</p>
+          <p className="about-lead">Je suis Manassé Mukendi, community manager et consultant en marketing et communication digitale à Kinshasa.</p>
           <p className="about-intro">Tout est parti d’une curiosité : comprendre comment une entreprise se fait connaître, influence les décisions et développe son activité grâce au numérique. J’ai vite compris que communiquer, c’est bien plus que publier sur les réseaux sociaux.</p>
           <p className="about-intro">Depuis 2024, j’accompagne des entreprises, des institutions et des marques personnelles en RDC et à l’international. Je les aide à clarifier leur message, à créer leurs contenus et à développer leur présence sur les réseaux sociaux.</p>
         </div>

@@ -1,0 +1,80 @@
+/* Animations and touch comfort. Loaded last so these rules replace the older, scattered motion settings.
+   Every movement is skipped for visitors who ask their device for reduced motion. */
+
+/* ---------- Touch comfort (all visitors) ---------- */
+.public-site a,.public-site button,.public-site summary{-webkit-tap-highlight-color:transparent}
+.public-site :is(.section,.work,.trust-compact,.testimonial-section,.about,.contact)[id]{scroll-margin-top:88px}
+
+@media(max-width:600px){
+  /* The menu button reaches the recommended finger size without crowding the bar. */
+  .public-site .nav .menu{position:relative;flex:0 0 42px;width:42px;height:42px}
+  .public-site .nav .menu:after{content:"";position:absolute;inset:-4px}
+  /* Small labels stay readable on a phone. */
+  .public-site .eyebrow{font-size:11px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  /* ---------- Entrances: each block rises into place once, lists follow one another ---------- */
+  .public-site > :is(section,footer):not(.home-hero) .motion-ready:not(.motion-in){opacity:0!important;transform:translateY(28px)!important;animation:none!important}
+  .public-site > :is(section,footer):not(.home-hero) .motion-ready.motion-in{
+    opacity:1!important;
+    animation:mm-rise .75s cubic-bezier(.22,1,.36,1) both!important;
+    animation-delay:var(--entry-delay,0ms)!important;
+  }
+  @keyframes mm-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+  /* The about photo slides in from the side. */
+  .public-site > section.about-short .portrait.motion-ready.motion-in{animation-name:mm-slide!important}
+  @keyframes mm-slide{from{opacity:0;transform:translateX(-32px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+
+  /* Project pictures settle from a slight zoom as their card appears. */
+  .public-site .consistent-projects .project.motion-in .project-art:not(.project-document) img{animation:mm-settle 1.2s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--entry-delay,0ms)}
+  @keyframes mm-settle{from{transform:scale(1.1)}to{transform:scale(1)}}
+
+  /* The highlighted word of each title is underlined once its title appears. */
+  .public-site > section:not(.home-hero) h2 em{
+    background-image:linear-gradient(currentColor,currentColor);
+    background-repeat:no-repeat;background-position:0 94%;background-size:0 .07em;
+    transition:background-size .9s cubic-bezier(.22,1,.36,1) .45s;
+  }
+  .public-site > section:not(.home-hero) .motion-in h2 em{background-size:100% .07em}
+
+  /* Numbered steps pop in after their card. */
+  .public-site .why-grid article.motion-in > :first-child{animation:mm-pop .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--entry-delay,0ms) + .25s)}
+  @keyframes mm-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+
+  /* The partner logos and certification chips appear one after another. */
+  .public-site .certification-chips.motion-in > *{animation:mm-rise .6s cubic-bezier(.22,1,.36,1) both}
+  .public-site .certification-chips.motion-in > :nth-child(2){animation-delay:.08s}
+  .public-site .certification-chips.motion-in > :nth-child(3){animation-delay:.16s}
+  .public-site .certification-chips.motion-in > :nth-child(4){animation-delay:.24s}
+
+  /* An opened service or menu unfolds instead of jumping open. */
+  .public-site details[open] > :not(summary){animation:mm-unfold .45s cubic-bezier(.22,1,.36,1) both}
+  @keyframes mm-unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .public-site .disclosure-sign{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .25s ease}
+
+  /* ---------- Touch feedback: a press is felt on phones, where there is no hover ---------- */
+  .public-site :is(.button,.service-cta,.nav-cta,.menu,.project-view-button,.about-cv-link,.footer-social-actions a,[class*="_primary"],[class*="_secondary"]){transition:transform .18s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease}
+  .public-site :is(.button,.service-cta,.nav-cta,.menu,.project-view-button,.about-cv-link,.footer-social-actions a,[class*="_primary"],[class*="_secondary"]):active{transform:scale(.96)}
+  .public-site :is(.service-disclosure,.contact-alternatives,.about-menus details) > summary:active{transform:scale(.985)}
+  .public-site summary{transition:transform .18s ease}
+
+  /* ---------- Cards lift slightly under a mouse ---------- */
+  @media(hover:hover){
+    .public-site .consistent-projects .project,.public-site .why-grid article,.public-site .testimonial-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+    .public-site .consistent-projects .project.motion-in:hover,.public-site .why-grid article.motion-in:hover,.public-site .testimonial-card.motion-in:hover{transform:translateY(-6px)!important;box-shadow:0 18px 36px #0a2a1a2e}
+  }
+}
+
+/* Phones get shorter, lighter movements. */
+@media(prefers-reduced-motion:no-preference) and (max-width:800px){
+  .public-site > :is(section,footer):not(.home-hero) .motion-ready:not(.motion-in){transform:translateY(22px)!important}
+  .public-site > :is(section,footer):not(.home-hero) .motion-ready.motion-in{animation-duration:.6s!important}
+  @keyframes mm-slide{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .public-site .motion-ready,.public-site .motion-ready.motion-in{opacity:1!important;transform:none!important;animation:none!important}
+  .public-site h2 em{background-size:0 0!important}
+}
